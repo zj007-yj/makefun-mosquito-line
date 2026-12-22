@@ -2,9 +2,12 @@
 
 import os
 
+OUTPUT_DIR = "/output"
+OUTPUT_PATH = f"{OUTPUT_DIR}/entry.txt"
+
 LINE = (
-    "3:14 a.m., a moth dive-bombs your nightstand lamp "
-    "as I bite your left earlobe—amateurs."
+    "3:14 a.m., the box fan on your dresser: "
+    "I bite your left earlobe—turn it up, I'm shy."
 )
 
 
@@ -18,11 +21,15 @@ def _validate_line(line: str) -> None:
         raise ValueError("LINE must be one non-empty line of at most 100 characters")
 
 
+def _write_entry(line: str) -> None:
+    _validate_line(line)
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
+        f.write(line)
+
+
 def main() -> None:
-    _validate_line(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+    _write_entry(LINE)
 
 
 if __name__ == "__main__":
